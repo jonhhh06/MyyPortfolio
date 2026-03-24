@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>John Emanoel L. Tonido — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #080c10;
+      --bg2: #0d1117;
+      --bg3: #131920;
+      --border: rgba(255,255,255,0.07);
+      --accent: #00e5a0;
+      --accent2: #0096ff;
+      --accent3: #ff6b35;
+      --text: #ffffff;
+      --muted: #c8d0da;
+      --card: #0f161d;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, opacity 0.2s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.4s ease, opacity 0.2s;
+      opacity: 0.5;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      background: linear-gradient(to bottom, rgba(8,12,16,0.95), transparent);
+    }
+    .nav-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo svg { display: block; }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 48px 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 70% 50%, black 20%, transparent 70%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 2; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,160,0.08);
+      border: 1px solid rgba(0,229,160,0.2);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero h1 .first { color: var(--text); }
+    .hero h1 .last {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--accent);
+    }
+
+    .hero-italic {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: clamp(38px, 4.5vw, 60px);
+      color: var(--muted);
+      display: block;
+      letter-spacing: -1px;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-desc {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 420px;
+      line-height: 1.8;
+      animation: fadeUp 0.8s 0.25s ease both;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 400; }
+
+    .hero-cta {
+      margin-top: 40px;
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent);
+      color: #000;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0,229,160,0.3);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(0,229,160,0.05);
+    }
+
+    /* Hero right — avatar / logo */
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .avatar-frame {
+      position: relative;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .avatar-ring {
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,229,160,0.3);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      animation: spin 20s linear infinite;
+    }
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      top: -4px; left: 50%;
+      box-shadow: 0 0 12px var(--accent);
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* ── JET LOGO SVG inside avatar ── */
+    .avatar-inner {
+      width: 240px; height: 240px;
+      background: linear-gradient(135deg, var(--bg3) 0%, #1a2535 100%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      animation: spin 20s linear infinite reverse;
+      border: 1px solid rgba(0,229,160,0.15);
+      box-shadow: inset 0 0 40px rgba(0,229,160,0.05), 0 0 60px rgba(0,229,160,0.08);
+      overflow: hidden;
+    }
+
+    .logo-svg-wrap {
+      animation: spin 20s linear infinite; /* counter-rotate so logo stays still */
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 11px;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+    }
+    .floating-tag.t1 { top: 0; right: -20px; color: var(--accent); border-color: rgba(0,229,160,0.2); }
+    .floating-tag.t2 { bottom: 20px; left: -30px; color: var(--accent2); border-color: rgba(0,150,255,0.2); }
+    .floating-tag span { color: var(--muted); display: block; font-size: 10px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 48px; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+    .section-title em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,150,255,0.06) 0%, transparent 70%);
+      left: -100px; bottom: -100px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--accent); font-weight: 500; }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 32px;
+    }
+    .fact {
+      background: var(--bg3);
+      padding: 20px;
+    }
+    .fact:first-child { border-radius: 8px 0 0 0; }
+    .fact:nth-child(2) { border-radius: 0 8px 0 0; }
+    .fact:nth-child(3) { border-radius: 0 0 0 8px; }
+    .fact:last-child { border-radius: 0 0 8px 0; }
+
+    .fact-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--accent);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .fact-label { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+
+    .hobbies-grid {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .hobby-item {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .hobby-item:hover {
+      border-color: rgba(0,229,160,0.2);
+      transform: translateX(4px);
+    }
+    .hobby-icon { font-size: 20px; }
+    .hobby-name { color: var(--text); font-size: 14px; font-weight: 500; }
+    .hobby-desc { color: var(--muted); font-size: 12px; }
+    .fact-label { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
+    .link-platform { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); }
+    .link-handle { font-size: 12px; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,229,160,0.05) 0%, transparent 65%);
+      right: -100px; bottom: -100px;
+    }
+
+    .contact-inner { max-width: 700px; }
+
+    .contact-big {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 5vw, 64px);
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .contact-big span { color: var(--accent); }
+
+    .contact-sub {
+      color: var(--text);
+      font-size: 15px;
+      max-width: 400px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .contact-link {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-link:first-child { border-radius: 8px 8px 0 0; }
+    .contact-link:last-child { border-radius: 0 0 8px 8px; }
+    .contact-link::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transition: transform 0.2s;
+    }
+    .contact-link:hover { background: rgba(0,229,160,0.04); border-color: rgba(0,229,160,0.2); transform: translateX(4px); }
+    .contact-link:hover::before { transform: scaleY(1); }
+
+    .link-left { display: flex; align-items: center; gap: 16px; }
+    .link-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .link-arrow { color: var(--muted); font-size: 18px; transition: color 0.2s; }
+    .contact-link:hover .link-arrow { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg);
+    }
+    .footer-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-name span { color: var(--accent); }
+    .footer-copy { font-size: 11px; color: var(--muted); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal.animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.animate.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+
+    /* Tablet landscape & small desktop (≤1024px) */
+    @media (max-width: 1024px) {
+      nav { padding: 16px 32px; }
+      .hero { padding: 110px 32px 70px; gap: 40px; }
+      section { padding: 80px 32px; }
+      footer { padding: 28px 32px; }
+      .about-grid { gap: 48px; }
+    }
+
+    /* Tablet portrait (≤900px) */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 24px; }
+      .nav-links a { font-size: 11px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+        text-align: center;
+      }
+      .hero-right { display: none; }
+      .hero-cta { justify-content: center; }
+      .hero-desc { margin: 24px auto 0; max-width: 100%; }
+      .hero-tag { margin: 0 auto 28px; }
+      section { padding: 70px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-facts { grid-template-columns: 1fr 1fr; }
+      .contact-inner { max-width: 100%; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+    }
+
+    /* Mobile large (≤600px) */
+    @media (max-width: 600px) {
+      nav { padding: 14px 16px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 10px; letter-spacing: 0.05em; }
+      .nav-logo svg { width: 54px; height: 54px; }
+      .hero { padding: 90px 16px 50px; }
+      .hero h1 { font-size: clamp(34px, 9vw, 48px); letter-spacing: -1.5px; }
+      .hero-italic { font-size: clamp(28px, 8vw, 42px); }
+      .hero-desc { font-size: 13px; }
+      .btn-primary, .btn-secondary { padding: 12px 20px; font-size: 12px; width: 100%; justify-content: center; }
+      .hero-cta { flex-direction: column; gap: 12px; }
+      section { padding: 56px 16px; }
+      .section-title { font-size: clamp(26px, 7vw, 36px); margin-bottom: 32px; }
+      .about-facts { grid-template-columns: 1fr 1fr; gap: 2px; }
+      .fact { padding: 16px; }
+      .fact-num { font-size: 22px; }
+      .hobby-item { padding: 14px 16px; }
+      .contact-big { font-size: clamp(28px, 8vw, 48px); letter-spacing: -1.5px; }
+      .contact-sub { font-size: 14px; max-width: 100%; margin-bottom: 32px; }
+      .contact-link { padding: 16px; }
+      .link-handle { font-size: 11px; word-break: break-all; }
+      footer { padding: 20px 16px; }
+      .footer-copy { font-size: 10px; }
+      .cursor, .cursor-ring { display: none; }
+      body { cursor: auto; }
+    }
+
+    /* Mobile small (≤400px) */
+    @media (max-width: 400px) {
+      .hero h1 { font-size: clamp(28px, 8vw, 38px); }
+      .hero-italic { font-size: clamp(22px, 7vw, 32px); }
+      .about-facts { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 12px; }
+      .section-title { font-size: clamp(22px, 7vw, 30px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">
+      <svg width="70" height="70" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="70" r="64" fill="none" stroke="#00e5a0" stroke-width="1" opacity="0.3"/>
+        <circle cx="70" cy="70" r="52" fill="none" stroke="#7b61ff" stroke-width="0.8" opacity="0.5"/>
+        <circle cx="70" cy="6"  r="3" fill="#00e5a0" opacity="0.9"/>
+        <circle cx="70" cy="134" r="3" fill="#7b61ff" opacity="0.9"/>
+        <circle cx="6"  cy="70" r="3" fill="#00e5a0" opacity="0.5"/>
+        <circle cx="134" cy="70" r="3" fill="#7b61ff" opacity="0.5"/>
+        <line x1="70" y1="6" x2="134" y2="70" stroke="#00e5a0" stroke-width="0.6" opacity="0.4"/>
+        <line x1="6"  y1="70" x2="70"  y2="134" stroke="#00e5a0" stroke-width="0.6" opacity="0.4"/>
+        <rect x="28" y="45" width="84" height="50" rx="6" fill="#0a0a1a" stroke="#00e5a0" stroke-width="1"/>
+        <text x="70" y="83" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="32" fill="#00e5a0" letter-spacing="4">JET</text>
+        <circle cx="46" cy="76" r="2" fill="#7b61ff" opacity="0.8"/>
+        <circle cx="94" cy="76" r="2" fill="#7b61ff" opacity="0.8"/>
+        <line x1="34" y1="102" x2="106" y2="102" stroke="#00e5a0" stroke-width="0.6" opacity="0.4"/>
+        <text x="70" y="114" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" fill="#6b7a8d" letter-spacing="3">PORTFOLIO</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-left">
+      <div class="hero-tag">Open to opportunities</div>
+      <h1>
+        <span class="first">John Emanoel</span><br>
+        <span class="last">Tonido</span><br>
+        <span class="hero-italic">crafting futures.</span>
+      </h1>
+      <p class="hero-desc">
+        <strong>BSlT student</strong> at ACLC College of Tacloban.
+        Explorer of the IT world, builder of things that catch my interest,
+        and a firm believer that every great dev started exactly here.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Say Hello →</a>
+        <a href="#about" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="avatar-frame">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:72px;color:var(--accent);letter-spacing:-3px;animation:spin 20s linear infinite;">JE</span>
+          </div>
+        </div>
+        <div class="floating-tag t1">
+          🎓 BSlT Student
+          <span>ACLC Tacloban</span>
+        </div>
+        <div class="floating-tag t2">
+          ⚡ Vibe Coder
+          <span>Always exploring</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Who I am</div>
+    <h2 class="section-title">A little bit <em>about me.</em></h2>
+
+    <div class="about-grid reveal">
+      <div>
+        <div class="about-text">
+          <p>
+            Hey! I'm <strong>John Emanoel</strong>, a college student from the Philippines turning 20 this June 1st.
+            I'm currently taking up <strong>Bachelor of Science in Information Technology</strong> at ACLC College of Tacloban.
+          </p>
+          <p>
+            I'm at the beginning of my journey in the world of IT — but I'm driven by genuine curiosity.
+            I love exploring new things, especially topics that pull me in and make me want to learn more.
+            <strong>Vibe coding</strong> is something I've picked up along the way, and it's quickly become one of my favorite creative outlets.
+          </p>
+          <p>
+            This portfolio is a living document — something I'll keep updating as I grow, learn, and build more things.
+            It's not finished, and that's kind of the point.
+          </p>
+        </div>
+
+        <div class="about-facts">
+          <div class="fact">
+            <div class="fact-num">20</div>
+            <div class="fact-label">Years Old</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">BSlT</div>
+            <div class="fact-label">Current course</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">∞</div>
+            <div class="fact-label">Curiosity level</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">PH</div>
+            <div class="fact-label">Based in Philippines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hobbies-grid">
+        <div class="hobby-item">
+          <span class="hobby-icon">🎮</span>
+          <div>
+            <div class="hobby-name">Online Gaming</div>
+            <div class="hobby-desc">Always up for a session</div>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <span class="hobby-icon">🎌</span>
+          <div>
+            <div class="hobby-name">Watching Anime</div>
+            <div class="hobby-desc">From action to slice-of-life</div>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <span class="hobby-icon">📚</span>
+          <div>
+            <div class="hobby-name">Reading Manga & Manhwa</div>
+            <div class="hobby-desc">Never running out of series</div>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <span class="hobby-icon">💻</span>
+          <div>
+            <div class="hobby-name">Vibe Coding</div>
+            <div class="hobby-desc">Building things just to see if I can</div>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <span class="hobby-icon">🔍</span>
+          <div>
+            <div class="hobby-name">Exploring IT</div>
+            <div class="hobby-desc">Anything that sparks curiosity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Get in touch</div>
+    <div class="contact-inner reveal">
+      <div class="contact-big">
+        Let's <span>connect</span><br>& talk.
+      </div>
+      <p class="contact-sub">
+        Whether you want to collaborate, share ideas, or just say hi —
+        I'm always open to a good conversation. Hit me up anywhere below.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:johnemanoel.tonido0601@gmail.com" class="contact-link">
+          <div class="link-left">
+            <div class="link-icon">
+              <!-- Gmail SVG -->
+              <svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 8H4C1.8 8 0 9.8 0 12v24c0 2.2 1.8 4 4 4h40c2.2 0 4-1.8 4-4V12c0-2.2-1.8-4-4-4z" fill="#f1f3f4"/>
+                <path d="M44 8L24 26 4 8" stroke="#d93025" stroke-width="3" fill="none"/>
+                <path d="M0 12l16 14" stroke="#4285f4" stroke-width="2.5" fill="none"/>
+                <path d="M48 12L32 26" stroke="#34a853" stroke-width="2.5" fill="none"/>
+                <path d="M44 8H4C1.8 8 0 9.8 0 12v24c0 2.2 1.8 4 4 4h40c2.2 0 4-1.8 4-4V12c0-2.2-1.8-4-4-4z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              </svg>
+            </div>
+            <div>
+              <div class="link-platform">Email</div>
+              <div class="link-handle">johnemanoel.tonido0601@gmail.com</div>
+            </div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a href="https://www.facebook.com/johnemanoel17" class="contact-link" target="_blank">
+          <div class="link-left">
+            <div class="link-icon">
+              <!-- Facebook SVG -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="24" height="24" rx="6" fill="#1877F2"/>
+                <path d="M16 8h-2a1 1 0 0 0-1 1v2h3l-.5 3H13v7h-3v-7H8v-3h2V9a4 4 0 0 1 4-4h2v3z" fill="white"/>
+              </svg>
+            </div>
+            <div>
+              <div class="link-platform">Facebook</div>
+              <div class="link-handle">facebook.com/johnemanoel17</div>
+            </div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+        <a href="https://www.instagram.com/jhn_eman/" class="contact-link" target="_blank">
+          <div class="link-left">
+            <div class="link-icon">
+              <!-- Instagram SVG -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ig" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f09433"/>
+                    <stop offset="25%" stop-color="#e6683c"/>
+                    <stop offset="50%" stop-color="#dc2743"/>
+                    <stop offset="75%" stop-color="#cc2366"/>
+                    <stop offset="100%" stop-color="#bc1888"/>
+                  </linearGradient>
+                </defs>
+                <rect width="24" height="24" rx="6" fill="url(#ig)"/>
+                <rect x="7" y="7" width="10" height="10" rx="3" stroke="white" stroke-width="1.5" fill="none"/>
+                <circle cx="12" cy="12" r="2.5" stroke="white" stroke-width="1.5" fill="none"/>
+                <circle cx="17" cy="7" r="0.8" fill="white"/>
+              </svg>
+            </div>
+            <div>
+              <div class="link-platform">Instagram</div>
+              <div class="link-handle">@jhn_eman</div>
+            </div>
+          </div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">John Emanoel<span>.</span></div>
+    <div class="footer-copy">© 2025 · Built with curiosity & dark mode energy.</div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animCursor() {
+      cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.opacity = '0.8'; });
+      el.addEventListener('mouseleave', () => { ring.style.opacity = '0.5'; });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach(r => r.classList.add('animate'));
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.05 });
+    reveals.forEach(r => obs.observe(r));
+  </script>
+</body>
+</html>
